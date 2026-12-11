@@ -1,0 +1,41 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folder Structure · Vault Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/structure.css">
+<script defer src="/tree.js"></script>
+<script defer src="/structure-page.js"></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><span class="logo" aria-hidden="true">◈</span><div><span class="eyebrow">STRATUM / OBSIDIAN</span><strong>Vault Dashboard</strong></div></div><nav class="page-nav"><a href="/">Back to actions</a></nav></header>
+<main class="structure-page">
+<p class="eyebrow">LOCAL FOLDER MAP</p><h1>Folder Structure</h1>
+<p>Choose a vault, Desktop folder, or project to map. Nothing is scanned until you capture.</p>
+<form id="structure-form">
+<label for="structure-root">Top folder</label>
+<input id="structure-root" placeholder="Enter an absolute folder path" required autocomplete="off" spellcheck="false">
+<p><button id="structure-capture" class="primary" type="submit" disabled>Confirm and capture folder</button>
+<button id="structure-save" type="button" disabled>Save HTML copy</button></p>
+</form>
+<p id="structure-status" role="status">Loading the local session…</p>
+<section id="folder-edit" class="quick-links" aria-labelledby="edit-title" hidden>
+<h2 id="edit-title">Folder action</h2>
+<p id="edit-selected" class="entry-path"></p>
+<form id="edit-form">
+<label for="edit-name">New name</label>
+<input id="edit-name" autocomplete="off" spellcheck="false" maxlength="255" required>
+<p><button id="edit-preview" type="submit">Preview change</button>
+<button id="edit-cancel" type="button">Cancel</button></p>
+</form>
+<div id="edit-plan" hidden>
+<dl id="edit-paths"></dl>
+<p id="edit-warning"></p>
+<button class="primary" id="edit-apply" type="button" disabled>Apply change</button>
+</div>
+</section>
+<div id="edit-result" class="quick-links" role="status" hidden></div>
+<div id="structure-output"></div>
+</main>
+</body></html>

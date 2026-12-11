@@ -24,6 +24,52 @@ Double-click one launcher and open a local HTML dashboard in the default browser
 
 ## Start here
 
+### Popup dashboard
+
+The first dashboard slice runs locally in your browser. It ships three read-only
+actions: **Folder Snapshot**, **File SHA-256**, and **Inspect Markdown**. Planned
+cards are visible but disabled. The standalone snapshot launcher still works
+without installing dashboard dependencies.
+
+**Windows.** Install Python 3.11 or later with the Windows `py` launcher. In a
+terminal at the checkout, install the one dashboard dependency and run the tests:
+
+```bat
+py -3 -m pip install -r requirements-dashboard.txt
+py -3 -m unittest discover -s tests -v
+```
+
+Double-click `START_OBS_DASHBOARD.bat`, or drag one folder onto it to prefill the
+vault path. Confirm the path in the browser before running an action. Open a card,
+enter a path relative to the confirmed vault (blank means the whole vault for
+Folder Snapshot), then press **Inspect**. Selecting a card or confirming a vault
+does not run a job.
+
+**Linux/macOS.** From the checkout:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dashboard.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m dashboard.server
+```
+
+Use `--vault "/absolute/path/to/a/vault"` to prefill a folder or `--no-open`
+to print the launch URL without opening a browser. Use the URL printed by your
+launcher. It is local to your computer and contains a session token. Stop the
+server with **Ctrl+C** in its terminal (or close the Windows launcher window).
+Closing the browser alone does not stop it. A restart requires vault confirmation
+again.
+
+Choose **Folder Structure** in the header to build a searchable map down to
+the files, with descriptions and quick links. **Save HTML copy** keeps that
+map available offline. Capture is read-only and saves outside the selected root.
+In the live tree, use **Create Folder** on a parent or **Rename** on an item.
+Review the exact paths in **Preview change** before applying. Successful edits
+refresh the tree. A saved HTML copy cannot change files.
+
+See [dashboard data boundaries and Windows smoke test](docs/DASHBOARD_SMOKE_TEST.md).
+
 ### Working read-only folder snapshot
 
 On Windows, drag a vault or parent folder onto `FOLDER_SNAPSHOT.bat`. Python 3.11+
@@ -45,7 +91,7 @@ excluded boundaries by default; `--include-system` includes their metadata.
 Links/junctions are not traversed. File contents are never embedded. A snapshot
 is not an atomic backup. Reports contain local paths: review before sharing.
 
-This is the first standalone snapshot slice. Health diagnostics, snapshot
+The dashboard reuses this standalone snapshot. Health diagnostics, snapshot
 comparison, search/filtering, large-tree paging, and modifying actions remain
 unimplemented; the wider specifications below describe future work.
 

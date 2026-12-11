@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian Vault Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="logo" aria-hidden="true">◈</span><div><span class="eyebrow">STRATUM / OBSIDIAN</span><h1>Vault Dashboard</h1></div></div>
+  <div class="page-nav"><a href="/folder-structure">Folder Structure</a><span class="local">● &nbsp; LOCAL WORKSPACE</span></div>
+</header>
+<form id="vault-form" class="vault">
+  <div><label for="vault">Vault folder</label><input id="vault" placeholder="Enter an absolute folder path" required autocomplete="off" spellcheck="false"></div>
+  <button id="confirm" type="submit">Confirm vault</button>
+  <p id="vault-status" role="status">No vault confirmed. Confirm a folder to enable inspection.</p>
+</form>
+<main class="workspace">
+  <aside class="rail"><h2 class="eyebrow">WORKSPACE</h2><nav id="categories" aria-label="Action categories"></nav><div class="rail-foot"><b>Read-only session</b><p>Actions never write to your vault. Reports stay on this computer.</p></div></aside>
+  <section class="catalog" aria-labelledby="catalog-title">
+    <div class="section-top"><p class="eyebrow">ACTION LIBRARY</p><h2 id="catalog-title">All Actions</h2><p id="catalog-hint">Find an action for your vault.</p></div>
+    <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search actions" placeholder="Search actions, e.g. headings"></label>
+    <div id="cards"></div>
+  </section>
+  <section class="inspector" aria-labelledby="detail-title">
+    <div class="section-top"><p class="eyebrow">ACTION DETAILS</p><h2 id="detail-title" tabindex="-1">Select an action</h2><p id="detail-desc">Choose an action to see what it reads and what it returns.</p></div>
+    <form id="run-form" hidden>
+      <label for="target" id="target-label">Target path</label>
+      <input id="target" autocomplete="off" spellcheck="false">
+      <p class="input-hint" id="target-hint"></p>
+      <button class="primary" id="inspect" type="submit" disabled>Inspect</button>
+    </form>
+    <div class="result" aria-labelledby="result-title">
+      <h3 id="result-title">Last run</h3><p id="result-status" role="status">No runs yet.</p>
+      <div id="result-body"></div>
+    </div>
+    <div class="history"><h3>Recent runs</h3><div id="history">Completed and failed jobs will appear here.</div></div>
+  </section>
+</main>
+<footer><span>OBSIDIAN VAULT OPERATIONS</span><span>SESSION ACCESS ONLY · NO CLOUD CONNECTION</span></footer>
+</body>
+</html>

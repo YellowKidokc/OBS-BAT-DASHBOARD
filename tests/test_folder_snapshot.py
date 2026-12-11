@@ -1,4 +1,5 @@
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -39,7 +40,13 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(capture([self.root], True)['roots'][0]['files'], 3)
 
     def test_symlinks_not_followed_and_missing_root_is_incomplete(self):
-        (self.root / 'loop').symlink_to(self.root, target_is_directory=True)
+        link = self.root / 'loop'
+        if os.name == 'nt':
+            subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(self.root)], check=True,
+                           capture_output=True)
+            self.addCleanup(link.rmdir)
+        else:
+            link.symlink_to(self.root, target_is_directory=True)
         result = capture([self.root])
         self.assertEqual(result['roots'][0]['files'], 2)
         self.assertEqual(next(c for c in result['roots'][0]['children'] if c['name']=='loop')['kind'], 'boundary')
@@ -50,8 +57,11 @@ class SnapshotTests(unittest.TestCase):
             capture([self.root, self.root/'Road 01'])
 
     def test_html_escapes_names(self):
-        (self.root/'<script>alert(1)</script>'.replace('/', '_')).mkdir()
-        report = render(capture([self.root]))
+        # NTFS rejects angle brackets. Inject untrusted inventory text into the
+        # captured model so this tests the same renderer boundary on every OS.
+        snapshot = capture([self.root])
+        snapshot['roots'][0]['children'][0]['name'] = '<script>alert(1)</script>'
+        report = render(snapshot)
         self.assertIn('&lt;script&gt;', report)
         self.assertNotIn('<script>alert(1)', report)
 
