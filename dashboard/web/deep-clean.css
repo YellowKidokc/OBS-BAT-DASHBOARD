@@ -1,0 +1,16 @@
+.clean{width:min(100%,1460px);margin:0 auto;padding:24px clamp(12px,3.4vw,45px) 36px}
+.clean-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:17px}
+.clean-intro h1{font-size:38px;margin:4px 0}.clean h2{font-size:19px}.clean p:not(.eyebrow){color:var(--muted)}
+.clean-badge{padding:8px 12px;border-radius:20px;background:#173532;color:#b7f1e0;font-size:11px;font-weight:700;letter-spacing:.06em}
+.clean-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+.clean-scan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.clean-primary{background:var(--accent);border-color:#5889df;color:white}
+#scan-status,#work-message{margin:8px 0;overflow-wrap:anywhere}.clean-controls{display:grid;gap:8px}.clean-buttons,.clean-picked{display:flex;flex-wrap:wrap;gap:8px 18px}.clean-picked p{overflow-wrap:anywhere}
+.clean-find{margin:14px 0;max-width:540px}.clean-trees{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sandbox-pane{border-color:#365f99;background:#151e2c}.tree-meta{padding:4px 0 8px}.clean-rows{list-style:none;padding:0;margin:0 0 8px;max-height:510px;overflow:auto}
+.clean-row{display:flex;align-items:flex-start;gap:7px;border-top:1px solid var(--line);padding:6px 3px}
+.clean-row.chosen{background:#254169}.clean-row button{padding:3px 6px;font-size:11px;white-space:nowrap}.clean-label{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.clean-label small{display:block;color:var(--muted)}.clean-label .tree-tag{color:#ffd2a3}
+.clean-indent{color:#607891;flex:none;font:12px ui-monospace,monospace}.clean-blank{width:24px;flex:none}.clean-review{margin-top:14px}
+#review-controls{margin-top:12px}.clean select{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);padding:6px;border-radius:6px;max-width:100%}
+.clean-diff{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0}.clean-diff th,.clean-diff td{border-bottom:1px solid var(--line);text-align:left;padding:6px;overflow-wrap:anywhere;vertical-align:top}
+.clean-diff td{font:12px/1.5 ui-monospace,monospace}.review-list{padding-left:18px;max-height:150px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:720px){.clean-trees{grid-template-columns:1fr}.clean-rows{max-height:340px}.clean-scan{grid-template-columns:1fr}.clean-scan button{justify-self:start}.page-nav{flex-wrap:wrap}}

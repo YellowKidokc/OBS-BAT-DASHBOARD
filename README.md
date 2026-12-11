@@ -68,6 +68,12 @@ In the live tree, use **Create Folder** on a parent or **Rename** on an item.
 Review the exact paths in **Preview change** before applying. Successful edits
 refresh the tree. A saved HTML copy cannot change files.
 
+**Deep Clean** is a separate simulation workbench. Scan a folder, compare the
+captured **Actual** tree with **Sandbox**, and stage manual moves or group a
+branch by extension. Undo and reset affect only the sandbox. The workbench
+does not save plans, call AI, or apply changes to files. See the
+[Deep Clean walkthrough](docs/DEEP_CLEAN.md).
+
 See [dashboard data boundaries and Windows smoke test](docs/DASHBOARD_SMOKE_TEST.md).
 
 ### Working read-only folder snapshot

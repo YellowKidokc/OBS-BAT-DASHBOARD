@@ -140,6 +140,23 @@ class DashboardTests(unittest.TestCase):
                 self.app.reveal('anything', 'launcher')
             opened.assert_not_called()
 
+    def test_deep_clean_scan_is_metadata_only_without_saving_a_job(self):
+        from dashboard.deep_clean import capture_tree
+        self.make_boundary()
+        before = self.fingerprint()
+        tree = capture_tree(self.root)
+        self.assertTrue(tree['complete'])
+        entries = tree['entries']
+        self.assertEqual(entries[0]['parent'], None)
+        by_name = {node['name']: node for node in entries}
+        self.assertEqual(by_name['Étude.md']['parent'], by_name['Notes']['id'])
+        self.assertTrue(by_name['.hidden']['hidden'])
+        self.assertEqual(by_name['pointer']['kind'], 'boundary')
+        self.assertNotIn('never-scan.md', by_name)
+        self.assertNotIn('private-value', json.dumps(tree))
+        self.assertEqual(before, self.fingerprint())
+        self.assertFalse(self.app.data.exists())
+
     def test_markdown_status_and_frontmatter_parse_errors(self):
         for text, expected, valid in [
             ('Title\n=====\n', 'H1  Title', True),
@@ -180,6 +197,12 @@ class DashboardTests(unittest.TestCase):
                 self.assertEqual(post('/api/run', dict(body, shell='unwanted'))[0], 400)
                 self.assertEqual(post('/api/run', dict(body, action='convert'))[0], 400)
                 self.assertEqual(post('/api/run', dict(body, vault='stale'))[0], 400)
+                scan = {'vault': str(self.root)}
+                self.assertEqual(post('/api/deep-clean', scan, Origin='https://other.test')[0], 403)
+                self.assertEqual(post('/api/deep-clean', scan, **{'X-Dashboard-Token': 'wrong'})[0], 403)
+                self.assertEqual(post('/api/deep-clean', {'vault': 'different'})[0], 400)
+                self.assertTrue(post('/api/deep-clean', scan)[1]['entries'])
+                self.assertEqual(post('/api/deep-clean-apply', scan)[0], 400)
                 self.assertFalse(self.app.data.exists())
                 self.assertEqual(post('/api/run', body)[1]['status'], 'Completed')
                 self.assertEqual(post('/api/structure', {'vault': str(self.root)}, Origin='https://not-local.test')[0], 403)

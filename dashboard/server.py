@@ -17,6 +17,7 @@ import webbrowser
 from dashboard.actions import CATALOG, REGISTRY, checked_path, select_target
 from dashboard.structure import REPO, render_structure
 from dashboard.folder_edits import FolderEdits
+from dashboard.deep_clean import capture_tree
 from tools import folder_snapshot
 
 WEB = Path(__file__).with_name('web')
@@ -26,6 +27,10 @@ ASSETS.update({'/folder-structure': ('folder-structure.html', 'text/html'),
                '/structure.css': ('structure.css', 'text/css'),
                '/structure-page.js': ('structure-page.js', 'text/javascript'),
                '/tree.js': ('tree.js', 'text/javascript')})
+ASSETS.update({'/deep-clean': ('deep-clean.html', 'text/html'),
+               '/deep-clean.css': ('deep-clean.css', 'text/css'),
+               '/deep-clean-model.js': ('deep-clean-model.js', 'text/javascript'),
+               '/deep-clean.js': ('deep-clean.js', 'text/javascript')})
 REPORTS = {'snapshot.html', 'snapshot.json', 'result.txt', 'folder-structure.html'}
 
 
@@ -226,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Invalid request size.')
             body = json.loads(self.rfile.read(size))
             fields = {'/api/vault': {'path'}, '/api/run': {'action', 'target', 'vault'},
-                      '/api/structure': {'vault'}, '/api/reveal': {'vault', 'target', 'kind'},
+                      '/api/structure': {'vault'}, '/api/deep-clean': {'vault'}, '/api/reveal': {'vault', 'target', 'kind'},
                       '/api/edit-preview': {'vault', 'action', 'target', 'kind', 'name'},
                       '/api/edit-apply': {'vault', 'preview'}}.get(self.path)
             if not isinstance(body, dict) or body.keys() != fields or not all(
@@ -240,6 +245,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('The confirmed vault changed. Reload before inspecting.')
                 if self.path == '/api/structure':
                     self.send_json(200, self.server.app.run('snapshot', '', structure=True))
+                elif self.path == '/api/deep-clean':
+                    self.send_json(200, capture_tree(self.server.app.confirmed_root()))
                 elif self.path == '/api/edit-preview':
                     app = self.server.app
                     root = app.confirmed_root()

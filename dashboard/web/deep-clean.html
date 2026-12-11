@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Clean · Vault Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/deep-clean.css">
+<script defer src="/deep-clean-model.js"></script>
+<script defer src="/deep-clean.js"></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><span class="logo" aria-hidden="true">◈</span><div><span class="eyebrow">STRATUM / OBSIDIAN</span><strong>Vault Dashboard</strong></div></div>
+<nav class="page-nav" aria-label="Dashboard"><a href="/">Actions</a><a href="/folder-structure">Folder Structure</a></nav></header>
+<main class="clean">
+<header class="clean-intro"><div><p class="eyebrow">FILE INTELLIGENCE / WORKBENCH</p><h1>Deep Clean</h1>
+<p>Scan a folder, try a new layout, and compare it with what’s really there.</p></div>
+<span class="clean-badge">SIMULATION ONLY · NO DISK CHANGES</span></header>
+<form id="scan-form" class="clean-card clean-scan">
+<div><label for="scan-root">Top folder to scan</label>
+<input id="scan-root" placeholder="Enter an absolute folder path" required autocomplete="off" spellcheck="false"></div>
+<button id="scan" class="clean-primary" type="submit" disabled>Scan folder</button>
+</form>
+<p id="scan-status" role="status">Loading the local session…</p>
+<div id="workbench" hidden>
+<div class="clean-card clean-controls">
+<div><p class="eyebrow">01 / STAGE CHANGES</p><h2>Try a new layout</h2></div>
+<div class="clean-picked"><p><strong>Move:</strong> <span id="picked-source">No item picked</span></p>
+<p><strong>Into / group within:</strong> <span id="picked-destination">Top folder</span></p></div>
+<div class="clean-buttons"><button type="button" id="move" disabled>Stage move</button><button type="button" id="group">Group by extension</button>
+<button type="button" id="undo" disabled>Undo last</button><button type="button" id="reset" disabled>Reset sandbox</button></div>
+<p id="work-message" role="status">In the Sandbox tree, pick an item and a destination, or group the files below the selected folder.</p>
+</div>
+<div class="clean-find"><label for="find-entry">Search both trees</label>
+<input type="search" id="find-entry" autocomplete="off" placeholder="Name or relative path"></div>
+<div class="clean-trees">
+<section class="clean-card tree-pane" aria-labelledby="actual-title">
+<p class="eyebrow">BASELINE · AS SCANNED</p><h2 id="actual-title">Actual</h2>
+<p id="actual-meta" class="tree-meta"></p><ul class="clean-rows" id="actual-rows"></ul>
+<button type="button" id="actual-more" hidden>Show more actual entries</button>
+</section>
+<section class="clean-card tree-pane sandbox-pane" aria-labelledby="sandbox-title">
+<p class="eyebrow">WORKING COPY · IN MEMORY</p><h2 id="sandbox-title">Sandbox</h2>
+<p id="sandbox-meta" class="tree-meta"></p><ul class="clean-rows" id="sandbox-rows"></ul>
+<button type="button" id="sandbox-more" hidden>Show more sandbox entries</button>
+</section>
+</div>
+<section class="clean-card clean-review" aria-labelledby="review-title">
+<p class="eyebrow">02 / REVIEW THE DIFF</p><h2 id="review-title">Simulation Report</h2>
+<p id="review-summary">No staged changes.</p>
+<div id="review-controls" hidden><label for="review-step">Review a step</label><select id="review-step"></select></div>
+<div id="review-results"></div>
+<button type="button" id="review-more" hidden>Show more changes</button>
+</section>
+</div>
+</main></body></html>
