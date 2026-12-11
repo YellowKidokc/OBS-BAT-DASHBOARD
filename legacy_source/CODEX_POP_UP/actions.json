@@ -1,0 +1,365 @@
+[
+  {
+    "id": "ps_check_cpu",
+    "title": "Check CPU",
+    "description": "Print CPU model, core count, speed, and temperature when available.",
+    "category": "System",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "cpu",
+      "hardware",
+      "status",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_cpu.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_ram",
+    "title": "Check RAM",
+    "description": "Show current memory information.",
+    "category": "System",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "memory",
+      "ram",
+      "status",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_ram.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_drives",
+    "title": "Check Drives",
+    "description": "List local drives and available space.",
+    "category": "System",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "disk",
+      "drive",
+      "storage",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_drives.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_health",
+    "title": "System Health",
+    "description": "Run the collection's basic system health check.",
+    "category": "System",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "health",
+      "status",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_health.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_network",
+    "title": "Check Network",
+    "description": "Show basic network connectivity status.",
+    "category": "Network",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "network",
+      "internet",
+      "status",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_network.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_dns",
+    "title": "Check DNS",
+    "description": "Test DNS resolver behavior.",
+    "category": "Network",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "dns",
+      "network",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_dns.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_check_vpn",
+    "title": "Check VPN",
+    "description": "Check whether a VPN connection appears to be active.",
+    "category": "Network",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "vpn",
+      "network",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_check_vpn.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_list_clipboard",
+    "title": "Read Clipboard",
+    "description": "Print the current clipboard text.",
+    "category": "Utilities",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "clipboard",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_list_clipboard.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_list_processes",
+    "title": "List Processes",
+    "description": "Show running processes.",
+    "category": "System",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "processes",
+      "status",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_list_processes.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_open_task_manager",
+    "title": "Open Task Manager",
+    "description": "Launch Windows Task Manager.",
+    "category": "Apps",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "task-manager",
+      "launch"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_open_task_manager.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_open_notepad",
+    "title": "Open Notepad",
+    "description": "Launch Notepad.",
+    "category": "Apps",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "notepad",
+      "launch"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_open_notepad.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_open_file_explorer",
+    "title": "Open File Explorer",
+    "description": "Launch Windows File Explorer.",
+    "category": "Apps",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "explorer",
+      "files",
+      "launch"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_open_file_explorer.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_list_voices",
+    "title": "List Voices",
+    "description": "Show installed text-to-speech voices.",
+    "category": "Audio",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "tts",
+      "voices",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/ps_list_voices.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_speak_text",
+    "title": "Speak Text",
+    "description": "Read supplied text aloud using Windows speech.",
+    "category": "Audio",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "tts",
+      "speech",
+      "audio"
+    ],
+    "risk": "safe",
+    "needs_args": true,
+    "path": "_unmapped/ps_speak_text.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "ps_get_sha256",
+    "title": "SHA256 Hash",
+    "description": "Calculate a SHA256 checksum for a file path.",
+    "category": "Files",
+    "source": "PowerShell-main",
+    "kind": "ps1",
+    "tags": [
+      "hash",
+      "checksum",
+      "file",
+      "read-only"
+    ],
+    "risk": "safe",
+    "needs_args": true,
+    "path": "_unmapped/ps_get_sha256.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "codex_classify_article",
+    "title": "Classify Article",
+    "description": "Run the Codex GUI article classification helper.",
+    "category": "Codex",
+    "source": "Codex-Powershell_GUI",
+    "kind": "py",
+    "tags": [
+      "classification",
+      "article",
+      "python"
+    ],
+    "risk": "safe",
+    "needs_args": true,
+    "path": "_unmapped/codex_classify_article.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "codex_series_scaffold",
+    "title": "Series Scaffold",
+    "description": "Run the Codex series scaffolding helper. Review its prompts before using on important folders.",
+    "category": "Codex",
+    "source": "Codex-Powershell_GUI",
+    "kind": "py",
+    "tags": [
+      "scaffold",
+      "python",
+      "files"
+    ],
+    "risk": "caution",
+    "needs_args": true,
+    "path": "_unmapped/codex_series_scaffold.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "py_env_check",
+    "title": "Python Env Check",
+    "description": "Run a Python environment check from the archive.",
+    "category": "Python",
+    "source": "Python-master",
+    "kind": "py",
+    "tags": [
+      "python",
+      "environment",
+      "status"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/py_env_check.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "py_check_internet",
+    "title": "Python Internet Check",
+    "description": "Run the Python archive's internet connection check.",
+    "category": "Python",
+    "source": "Python-master",
+    "kind": "py",
+    "tags": [
+      "python",
+      "network",
+      "status"
+    ],
+    "risk": "safe",
+    "needs_args": false,
+    "path": "_unmapped/py_check_internet.reference",
+    "default_args": "",
+    "enabled": false
+  },
+  {
+    "id": "py_folder_size",
+    "title": "Folder Size",
+    "description": "Run the Python archive's folder size helper.",
+    "category": "Python",
+    "source": "Python-master",
+    "kind": "py",
+    "tags": [
+      "python",
+      "files",
+      "folder",
+      "size"
+    ],
+    "risk": "safe",
+    "needs_args": true,
+    "path": "_unmapped/py_folder_size.reference",
+    "default_args": "",
+    "enabled": false
+  }
+]

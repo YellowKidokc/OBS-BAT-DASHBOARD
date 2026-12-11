@@ -1,5 +1,9 @@
 # Obsidian Vault Operations Dashboard
 
+## Obsidian Popup Dashboard handoff
+
+For the next implementation pass, start with the [Codex Online handoff](CODEX_ONLINE_POPUP_HANDOFF.md) and the [Obsidian action map](docs/POPUP_DASHBOARD_DESIGN.md). The original [Stratum Popup Hub](legacy_source/CODEX_POP_UP/README.md) is included as a visual reference. The current folder snapshot stays the production starting point.
+
 Production control surface for the Faith Through Physics Obsidian vault and its automation engine.
 
 This repository is the clean implementation and handoff location. The existing engine remains the source inventory until its actions are tested and deliberately adopted.
